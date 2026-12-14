@@ -332,4 +332,4 @@ export function(patient: Patient, gstRate: number) calculatePatientBill({export 
   return {
     opd, injection, medicine, subtotal, gstAmount, grandTotal,
   };
-})
+}
