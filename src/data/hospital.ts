@@ -39,7 +39,6 @@ export interface Patient {
   ivBottles: IVBottle[];
   medicines: Medicine[];
   diet: { reason: string; eat: string[]; avoid: string[] };
-  doctorGst?: string: opdCost?: number;
 }
 
 export const PATIENTS: Patient[] = [
@@ -319,17 +318,4 @@ export function formatSeconds(sec: number): string {
   const m = Math.floor((sec % 3600) / 60);
   const s = sec % 60;
   return `${String(h).padStart(2, '0')}h : ${String(m).padStart(2, '0')}m : ${String(s).padStart(2, '0')}s`;
-}
-export function(patient: Patient, gstRate: number) calculatePatientBill({export function calculatePatientBill(patient: Patient, gstRate: number) {
-  const opd = Number(patient.opdCost) || 0;
-  const injection = Number(patient.injectionCost) || 0;
-  const medicine = Number(patient.medicinesCost) || 0;
-
-  const subtotal = opd + injection + medicine;
-  const gstAmount = (subtotal * gstRate) / 100;
-  const grandTotal = subtotal + gstAmount;
-
-  return {
-    opd, injection, medicine, subtotal, gstAmount, grandTotal,
-  };
 }

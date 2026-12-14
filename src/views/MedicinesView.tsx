@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PHARMACY_CATALOG, PharmacyItem, calculateGstPrice, formatRupee } from '../data/hospital';
+import { PharmacyItem, calculateGstPrice, formatRupee } from '../data/hospital';
 
 interface Props {
   catalog: PharmacyItem[];
