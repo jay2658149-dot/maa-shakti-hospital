@@ -39,7 +39,7 @@ export interface Patient {
   ivBottles: IVBottle[];
   medicines: Medicine[];
   diet: { reason: string; eat: string[]; avoid: string[] };
-  doctorGst?: string; opdCost?: number;
+  doctorGst?: string: opdCost?: number;
 }
 
 export const PATIENTS: Patient[] = [
